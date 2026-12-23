@@ -211,7 +211,7 @@ No C++ compilation is required — the plugin is pure Python + a `.uplugin` desc
 ### 4. Get your API keys (optional — only needed for live generation)
 
 - **Tripo3D**: sign up at [platform.tripo3d.ai](https://platform.tripo3d.ai/) and grab an API key.
-- **Meshy**: sign up at [meshy.ai](https://www.meshy.ai/) and grab an API key.
+- **Meshy**: sign up at [meshy.ai](https://www.meshy.ai/) and grab an API key. The 3D Generator uses [Meshy Image-to-3D API v2](https://docs.meshy.ai/api/v2/image-to-3d) with the latest geometry model and requests the output format selected on the node.
 - **HiTem3D**: sign up at [hitem3d.ai](https://hitem3d.ai/) and generate an API Key, which comes as an **AK/SK pair** — an Access Key (`ak_...`, the Client ID) and a Secret Key (`sk_...`, the Client Secret). Enter **both** in the 3D Generator's separate `hitem3d_access_key` / `hitem3d_secret_key` fields. The key must be in "Enabled" status to work. See the [HiTem3D API docs](https://docs.hi3d.ai/en/api/getting-started/quickstart).
 
 Set them as environment variables before launching ComfyUI:

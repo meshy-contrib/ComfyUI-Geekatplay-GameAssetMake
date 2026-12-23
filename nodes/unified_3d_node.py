@@ -125,17 +125,18 @@ class Unified3DGeneratorNode:
                             status_msg = "FAILED_NO_URL"
 
                     elif engine == "meshy" and meshy_key:
-                        task_id = submit_meshy_image_to_3d(
+                        task_id, retry_after = submit_meshy_image_to_3d(
                             meshy_key,
                             img_path,
                             topology=default_topology,
                             target_poly_count=target_face_count,
-                            enable_pbr=inc_texture
+                            enable_pbr=inc_texture,
+                            output_format=output_format
                         )
-                        res = poll_meshy_task(meshy_key, task_id)
+                        res = poll_meshy_task(meshy_key, task_id, initial_delay=retry_after)
                         
-                        model_urls = res.get("model_urls", {})
-                        model_url = model_urls.get(output_format.lower()) or model_urls.get("glb")
+                        model_urls = (res.get("output") or {}).get("model_urls") or {}
+                        model_url = model_urls.get(output_format.lower())
                         
                         if model_url:
                             download_file(model_url, model_dest_path)
